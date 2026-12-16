@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nhi Nguyen | Portfolio</title>
   <meta name="description" content="Portfolio of Nhi Nguyen, Mobile Growth Marketer">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232f6b3c'/><text x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>N</text></svg>">
-  <meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23a9c7ad'/><circle cx='16' cy='19' r='9' fill='%231b1b1b'/><circle cx='48' cy='19' r='9' fill='%231b1b1b'/><ellipse cx='32' cy='36' rx='23' ry='20' fill='white'/><ellipse cx='22' cy='35' rx='6' ry='8' transform='rotate(28 22 35)' fill='%231b1b1b'/><ellipse cx='42' cy='35' rx='6' ry='8' transform='rotate(-28 42 35)' fill='%231b1b1b'/><circle cx='23.500' cy='34' r='2.500' fill='white'/><circle cx='40.500' cy='34' r='2.500' fill='white'/><ellipse cx='32' cy='43' rx='4' ry='2.800' fill='%231b1b1b'/><path d='M27 48q2.500 3 5 0q2.500 3 5 0' fill='none' stroke='%231b1b1b' stroke-width='2' stroke-linecap='round'/></svg>">  <meta property="og:type" content="website">
   <meta property="og:title" content="Nhi Nguyen | Portfolio">
   <meta property="og:description" content="Portfolio of Nhi Nguyen, Mobile Growth Marketer">
   <meta property="og:url" content="https://nhikhanh-mkt.github.io/">
@@ -139,9 +138,13 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .frame img { transform: none; }
-    }
-  </style>
+    }/* Tên trên menu */
+.bar .name { font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.bar .name::after { content: "."; }
 
+/* Chân trang */
+.site-foot { padding: 32px 28px; background: #173a24; color: #d2ddce; text-align: center; }
+  </style>
   <script>
     const root = document.documentElement;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -351,39 +354,71 @@
       </section>
 
       <!-- HỌC VẤN -->
-      <section class="card" id="education">
-        <h2>Education, Certifications and Languages</h2>
-        <div class="cols">
-          <div>
-            <h3>Bachelor of Economics</h3>
-            <p class="meta">University of Technology and Education, HCM</p>
-            <p class="meta">TOEIC 720</p>
-            <p class="meta">Graduated with Very Good (2024)</p>
-          </div>
-          <div>
-            <h3>Languages</h3>
-            <p class="meta">English (Business-level fluency)</p>
-            <p class="meta">Vietnamese (Native)</p>
-          </div>
-          <div>
-            <h3>Certificate TOEIC (2023)</h3>
-            <p class="meta">Institution: Educational organization IIG</p>
-          </div>
-          <div>
-            <h3>Mobile App Marketing &amp; App Store Optimization ASO</h3>
-            <p class="meta">Institution: Udemy</p>
-          </div>
-        </div>
-      </section>
+  
     </main>
 
     <aside class="photo">
-      <div class="frame"><img src="images/avatar.jpg" alt="Portrait of Nhi Nguyen"></div>
-    </aside>
+  <style>
+    .photo { display: flex; flex-direction: column; gap: 28px; }
+    .photo .track { flex: 1; }
+    .photo .frame { position: relative; top: 0; }
+    .edu-photo { flex: none; height: 420px; margin-bottom: 28px; border-radius: 20px; object-position: 50% 10%; }
+    @media (max-width: 820px) { .edu-photo { display: none; } }
+  </style>
+  <div class="track">
+    <div class="frame"><img src="images/avatar.jpg" alt="Portrait of Nhi Nguyen"></div>
+  </div>
+  <img class="edu-photo" src="images/education.jpg" alt="Nhi Nguyen">
+  <script>
+    // Cho ảnh cao bằng đúng khung Education
+    new ResizeObserver(() => {
+      document.querySelector(".edu-photo").style.height =
+        document.getElementById("education").offsetHeight + "px";
+    }).observe(document.getElementById("education"));
+  </script>
+</aside>
   </div>
 
   <!-- LIÊN HỆ -->
-  <section class="wrap contact-area" id="contact">
+    <section class="wrap edu" id="education">
+  <style>
+    .photo .edu-photo { display: none; }
+    .edu { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
+    .edu h2 { margin-bottom: 44px; font-size: clamp(3rem, 8vw, 6rem); line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase; }
+    .edu h3 { font-size: 1.45rem; }
+    .edu ul { padding: 0; list-style: none; }
+    .edu-list { margin-top: 28px; }
+    .edu-list > li { position: relative; margin-bottom: 18px; padding-left: 34px; }
+    .edu-list > li::before { content: ""; position: absolute; left: 0; top: 9px; width: 15px; height: 12px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+    .edu-list ul li { position: relative; padding-left: 22px; color: var(--muted); }
+    .edu-list ul li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 7px; height: 7px; border: 1px solid var(--accent); border-radius: 50%; }
+    .edu-pic { position: relative; aspect-ratio: 5 / 6; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 41.67% 41.67%; }
+.edu-pic::before { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #a9c7ad; }
+.edu-pic img { position: absolute; inset: 0; object-fit: contain; object-position: 50% 100%; }
+    @media (max-width: 820px) { .edu { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  </style>
+  <div>
+    <h2>My<br>Education</h2>
+    <h3>University of Technology and Education, HCM</h3>
+    <p>Bachelor of Economics</p>
+    <ul class="edu-list">
+      <li>Graduated with Very Good (2024)</li>
+      <li>Languages
+        <ul>
+          <li>TOEIC 720</li>
+        </ul>
+      </li>
+      <li>Certifications
+        <ul>
+          <li>Certificate TOEIC (2023), Institution: Educational organization IIG</li>
+          <li>Mobile App Marketing &amp; App Store Optimization ASO, Institution: Udemy</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <div class="edu-pic"><img src="images/education-cut.png" alt="Nhi Nguyen in a graduation cap and gown"></div>
+</section>
+<section class="wrap contact-area" id="contact"></section>
     <div class="contact-head">
       <p>Get In Touch</p>
       <h2>Contact Me</h2>
@@ -401,8 +436,7 @@
         <div class="card info follow">
           <strong>Follow me</strong>
           <a class="icon" href="https://www.linkedin.com/in/nhi-nguy%E1%BB%85n2002/" aria-label="LinkedIn">in</a>
-          <a class="icon" href="https://beacons.ai/pandamabel" aria-label="Beacons">B</a>
-        </div>
+<a class="icon" href="https://www.youtube.com/@knhinee" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></a>        </div>
       </div>
 
       <form class="card contact-form" id="contact-form">
@@ -420,6 +454,12 @@
     </div>
   </section>
 
-  <footer class="wrap">© 2026 Nhi Nguyen</footer>
+  <footer class="site-foot">© 2026 Nhi Nguyen. All rights reserved.</footer>
+<script>
+  document.querySelectorAll('a[href^="http"], a[href$=".pdf"]').forEach((link) => {
+    link.target = "_blank";
+    link.rel = "noopener";
+  });
+</script>
 </body>
 </html>
