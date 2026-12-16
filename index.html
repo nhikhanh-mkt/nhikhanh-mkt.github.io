@@ -5,14 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nhi Nguyen | Portfolio</title>
   <meta name="description" content="Portfolio of Nhi Nguyen, Mobile Growth Marketer">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232f6b3c'/><text x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>N</text></svg>">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nhi Nguyen | Portfolio">
+  <meta property="og:description" content="Portfolio of Nhi Nguyen, Mobile Growth Marketer">
+  <meta property="og:url" content="https://nhikhanh-mkt.github.io/">
+  <meta property="og:image" content="https://nhikhanh-mkt.github.io/images/avatar.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Bricolage+Grotesque:wght@600;700&display=swap">
 
   <style>
-    /* Đổi màu cả trang ở đây */
+    /* Đổi màu cả trang ở đây. Muốn nền trắng: sửa --bg thành #ffffff */
     :root {
       --bg: #e8f0e5;
+      --soft: #e8f0e5;
       --card: #ffffff;
       --text: #1b2a1e;
       --muted: #536255;
@@ -26,7 +33,7 @@
     body { background: var(--bg); color: var(--text); font: 400 16.5px/1.7 "Be Vietnam Pro", sans-serif; }
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
     a { color: var(--accent); }
-    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
     h1, h2, h3, .name { font-family: "Bricolage Grotesque", sans-serif; line-height: 1.2; }
     h1 { font-size: clamp(3rem, 7.5vw, 5.8rem); line-height: 1; letter-spacing: -0.02em; }
     h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 24px; }
@@ -59,14 +66,13 @@
     .btn.main:hover { background: var(--text); }
 
     /* Các khối nội dung */
-    .card { margin-bottom: 28px; padding: clamp(24px, 4vw, 44px); background: var(--card); border-radius: 20px; }
+    .card { margin-bottom: 28px; padding: clamp(24px, 4vw, 44px); background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
     .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
     .project { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; padding: 24px 0; border-top: 1px solid var(--line); }
-    .project.noimg { grid-template-columns: 1fr; }
-    .project.noimg .thumb { display: none; }
-    .thumb { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: var(--bg); }
-    .thumb img { transition: transform 0.7s var(--ease); }
-    .project:hover .thumb img { transform: scale(1.07); }
+    .thumb { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: var(--soft); }
+    .thumb svg { display: block; width: 100%; height: 100%; }
+    .thumb img, .thumb svg { transition: transform 0.7s var(--ease); }
+    .project:hover .thumb img, .project:hover .thumb svg { transform: scale(1.07); }
     .project h3 { transition: color 0.25s; }
     .project:hover h3 { color: var(--accent); }
 
@@ -80,15 +86,39 @@
     .item ul { margin-top: 12px; padding-left: 20px; }
     .item li { margin-bottom: 8px; }
 
-    /* Liên hệ */
-    .contact { background: var(--accent); color: #ffffff; }
-    .contact a { color: #ffffff; }
-    .contact p { font-size: 1.1rem; overflow-wrap: anywhere; }
+    /* Contact */
+    .contact-area { padding-top: 48px; padding-bottom: 56px; }
+    .contact-head { margin-bottom: 40px; text-align: center; }
+    .contact-head p { color: var(--accent); font-weight: 500; }
+    .contact-head h2 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.4rem); }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 28px; align-items: start; }
+    .contact-grid .card { margin-bottom: 0; }
+    .contact-info { display: grid; gap: 20px; }
+    .info { display: flex; align-items: center; gap: 20px; padding: 28px; color: inherit; text-decoration: none; }
+    .info small { display: block; color: var(--muted); font-size: 0.9rem; }
+    .info strong { overflow-wrap: anywhere; }
+    .info:hover { box-shadow: 0 14px 32px rgba(27, 42, 30, 0.12); }
+    .icon { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--soft); color: var(--accent); font-weight: 700; text-decoration: none; transition: background 0.3s, color 0.3s; }
+    .icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+    .info:hover .icon, .follow .icon { background: var(--accent); color: #ffffff; }
+    .follow { gap: 14px; }
+    .follow strong { margin-right: 6px; }
+    .follow .icon:hover { background: var(--text); }
+    .contact-form { display: grid; gap: 8px; }
+    .contact-form label { margin-top: 10px; font-weight: 500; }
+    .contact-form input, .contact-form textarea { width: 100%; padding: 13px 16px; border: 1px solid var(--line); border-radius: 10px; background: #f7faf6; color: inherit; font: inherit; }
+    .contact-form textarea { min-height: 150px; resize: vertical; }
+    .contact-form ::placeholder { color: var(--muted); opacity: 1; }
+    .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .contact-form .btn { width: 100%; margin: 16px 0 0; font: inherit; font-weight: 500; cursor: pointer; }
+    .form-note { color: var(--muted); font-size: 0.9rem; text-align: center; }
+
     footer { padding-top: 8px; padding-bottom: 32px; color: var(--muted); font-size: 0.9rem; }
 
     /* Chuyển động */
     .js .card, .js .project, .js .item, .js .cols > div { opacity: 0; transform: translateY(36px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
     .js .cols > div:nth-child(even) { transition-delay: 0.12s; }
+    .js .contact-info .info { transition: opacity 0.8s var(--ease), transform 0.8s var(--ease), box-shadow 0.3s; }
     .js .show.show { opacity: 1; transform: none; }
     .js .mask span { animation: rise 0.9s var(--ease) both; }
     .js .mask:nth-child(2) span { animation-delay: 0.12s; }
@@ -104,7 +134,7 @@
       .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
       .photo { order: -1; }
       .frame { position: relative; top: 0; aspect-ratio: 4 / 5; max-height: 70vh; }
-      .cols, .project { grid-template-columns: 1fr; }
+      .cols, .project, .contact-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -118,13 +148,6 @@
     if (!calm) root.classList.add("js");
 
     document.addEventListener("DOMContentLoaded", () => {
-      // Ẩn khung ảnh dự án nếu chưa có ảnh
-      document.querySelectorAll(".project img").forEach((img) => {
-        const hide = () => img.closest(".project").classList.add("noimg");
-        if (img.complete && img.naturalWidth === 0) hide();
-        img.addEventListener("error", hide);
-      });
-
       // Hiện từng khối khi cuộn tới
       if (!calm) {
         const watcher = new IntersectionObserver((entries) => {
@@ -166,6 +189,15 @@
       window.addEventListener("scroll", update, { passive: true });
       window.addEventListener("resize", update);
       update();
+
+      // Form: mở app email với nội dung điền sẵn
+      document.getElementById("contact-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const data = new FormData(event.target);
+        const body = data.get("message") + "\r\n\r\n" + data.get("name") + "\r\n" + data.get("email");
+        window.location.href = "mailto:khanhnhi11a421@gmail.com?subject=" +
+          encodeURIComponent(data.get("subject")) + "&body=" + encodeURIComponent(body);
+      });
     });
   </script>
 </head>
@@ -185,6 +217,7 @@
 
   <div class="wrap layout">
     <main>
+      <!-- GIỚI THIỆU -->
       <section class="intro" id="about">
         <h1><span class="mask"><span>Nhi</span></span> <span class="mask"><span>Nguyen</span></span></h1>
         <p class="role">UA Executive</p>
@@ -194,24 +227,68 @@
         </div>
       </section>
 
+      <!-- DỰ ÁN -->
       <section class="card" id="projects">
         <h2>Projects</h2>
+
         <article class="project">
-          <div class="thumb"><img src="images/du-an-1.jpg" alt="Store listing A/B testing"></div>
+          <div class="thumb">
+            <svg viewBox="0 0 240 180" aria-hidden="true">
+              <rect x="40" y="24" width="70" height="132" rx="12" fill="#ffffff"/>
+              <rect x="50" y="36" width="22" height="22" rx="6" fill="#a9c7ad"/>
+              <path d="M80 42h20M80 52h13M50 72h50" stroke="#d2ddce" stroke-width="5" stroke-linecap="round"/>
+              <rect x="50" y="86" width="23" height="56" rx="5" fill="#d2ddce"/>
+              <rect x="77" y="86" width="23" height="56" rx="5" fill="#d2ddce"/>
+              <rect x="130" y="24" width="70" height="132" rx="12" fill="#2f6b3c"/>
+              <rect x="140" y="36" width="22" height="22" rx="6" fill="#ffffff"/>
+              <path d="M170 42h20M170 52h13M140 72h50" stroke="#a9c7ad" stroke-width="5" stroke-linecap="round"/>
+              <rect x="140" y="86" width="50" height="56" rx="5" fill="#a9c7ad"/>
+              <text x="61" y="52" font-size="14" font-weight="700" text-anchor="middle" fill="#1b2a1e">A</text>
+              <text x="151" y="52" font-size="14" font-weight="700" text-anchor="middle" fill="#2f6b3c">B</text>
+            </svg>
+          </div>
           <div>
             <h3>Store listing A/B testing</h3>
             <p class="meta">Enhanced Store listing CVR through creative A/B testing, improving CVR for both paid and organic traffic. Full case studies in [Portfolio].</p>
           </div>
         </article>
+
         <article class="project">
-          <div class="thumb"><img src="images/du-an-2.jpg" alt="Keyword and metadata optimization"></div>
+          <div class="thumb">
+            <svg viewBox="0 0 240 180" aria-hidden="true">
+              <rect x="34" y="22" width="172" height="28" rx="14" fill="#ffffff"/>
+              <circle cx="51" cy="35" r="5" fill="none" stroke="#2f6b3c" stroke-width="3"/>
+              <path d="M55 39l4 4M70 36h62" stroke="#2f6b3c" stroke-width="3" stroke-linecap="round"/>
+              <rect x="34" y="62" width="172" height="34" rx="9" fill="#2f6b3c"/>
+              <rect x="42" y="69" width="20" height="20" rx="5" fill="#ffffff"/>
+              <path d="M72 79h70" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+              <path d="M186 88V71M179 77l7-7 7 7" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="34" y="102" width="172" height="26" rx="8" fill="#ffffff"/>
+              <rect x="42" y="107" width="16" height="16" rx="4" fill="#a9c7ad"/>
+              <path d="M70 115h56" stroke="#d2ddce" stroke-width="5" stroke-linecap="round"/>
+              <rect x="34" y="134" width="172" height="26" rx="8" fill="#ffffff"/>
+              <rect x="42" y="139" width="16" height="16" rx="4" fill="#a9c7ad"/>
+              <path d="M70 147h42" stroke="#d2ddce" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
           <div>
             <h3>Keyword and metadata optimization</h3>
             <p class="meta">Increased top 1 keyword rankings within 2 months through strategic keyword and metadata optimization.</p>
           </div>
         </article>
+
         <article class="project">
-          <div class="thumb"><img src="images/du-an-3.jpg" alt="Internal tools"></div>
+          <div class="thumb">
+            <svg viewBox="0 0 240 180" aria-hidden="true">
+              <rect x="28" y="24" width="160" height="112" rx="12" fill="#ffffff"/>
+              <circle cx="43" cy="38" r="3.5" fill="#a9c7ad"/>
+              <circle cx="54" cy="38" r="3.5" fill="#d2ddce"/>
+              <path d="M42 64h132M42 88h132M42 112h132" stroke="#e8f0e5" stroke-width="3"/>
+              <path d="M42 108l26-16 24 8 28-26 24 10 30-24" fill="none" stroke="#2f6b3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M122 104h78a12 12 0 0 1 12 12v26a12 12 0 0 1-12 12h-56l-16 12v-12h-6a12 12 0 0 1-12-12v-26a12 12 0 0 1 12-12z" fill="#2f6b3c" stroke="#e8f0e5" stroke-width="4"/>
+              <path d="M128 122h66M128 137h42" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
           <div>
             <h3>Internal tools</h3>
             <p class="meta">Partnered with the Data team to build internal tools, including an Android Vitals dashboard for monitoring app stability and an auto-reply tool for user reviews.</p>
@@ -219,6 +296,7 @@
         </article>
       </section>
 
+      <!-- KINH NGHIỆM -->
       <section class="card" id="experience">
         <h2>Work Experience</h2>
         <div class="timeline">
@@ -257,6 +335,7 @@
         </div>
       </section>
 
+      <!-- KỸ NĂNG -->
       <section class="card" id="skills">
         <h2>Skills</h2>
         <div class="cols">
@@ -271,6 +350,7 @@
         </div>
       </section>
 
+      <!-- HỌC VẤN -->
       <section class="card" id="education">
         <h2>Education, Certifications and Languages</h2>
         <div class="cols">
@@ -295,19 +375,50 @@
           </div>
         </div>
       </section>
-
-      <section class="card contact" id="contact">
-        <h2>Contact</h2>
-        <p>Ho Chi Minh City, Vietnam</p>
-        <p><a href="mailto:khanhnhi11a421@gmail.com">khanhnhi11a421@gmail.com</a></p>
-        <p><a href="https://www.linkedin.com/in/nhi-nguy%E1%BB%85n2002/">LinkedIn</a></p>
-      </section>
     </main>
 
     <aside class="photo">
       <div class="frame"><img src="images/avatar.jpg" alt="Portrait of Nhi Nguyen"></div>
     </aside>
   </div>
+
+  <!-- LIÊN HỆ -->
+  <section class="wrap contact-area" id="contact">
+    <div class="contact-head">
+      <p>Get In Touch</p>
+      <h2>Contact Me</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <a class="card info" href="mailto:khanhnhi11a421@gmail.com">
+          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></span>
+          <span><small>Email</small><strong>khanhnhi11a421@gmail.com</strong></span>
+        </a>
+        <div class="card info">
+          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span><small>Location</small><strong>Ho Chi Minh City, Vietnam</strong></span>
+        </div>
+        <div class="card info follow">
+          <strong>Follow me</strong>
+          <a class="icon" href="https://www.linkedin.com/in/nhi-nguy%E1%BB%85n2002/" aria-label="LinkedIn">in</a>
+          <a class="icon" href="https://beacons.ai/pandamabel" aria-label="Beacons">B</a>
+        </div>
+      </div>
+
+      <form class="card contact-form" id="contact-form">
+        <label for="cf-name">Your Name</label>
+        <input id="cf-name" name="name" type="text" placeholder="Enter your name" autocomplete="name" required>
+        <label for="cf-email">Your Email</label>
+        <input id="cf-email" name="email" type="email" placeholder="Enter your email" autocomplete="email" required>
+        <label for="cf-subject">Subject</label>
+        <input id="cf-subject" name="subject" type="text" placeholder="Project / Inquiry" required>
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" placeholder="Write your message here..." required></textarea>
+        <button class="btn main" type="submit">Send Message</button>
+        <p class="form-note">This opens your email app with the message filled in.</p>
+      </form>
+    </div>
+  </section>
 
   <footer class="wrap">© 2026 Nhi Nguyen</footer>
 </body>
