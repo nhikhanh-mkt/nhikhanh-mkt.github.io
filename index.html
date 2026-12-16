@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhi Nguyen | Portfolio</title>
+  <meta name="description" content="Portfolio of Nhi Nguyen, Mobile Growth Marketer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Bricolage+Grotesque:wght@600;700&display=swap">
+
+  <style>
+    /* Đổi màu cả trang ở đây */
+    :root {
+      --bg: #e8f0e5;
+      --card: #ffffff;
+      --text: #1b2a1e;
+      --muted: #536255;
+      --line: #d2ddce;
+      --accent: #2f6b3c;
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body { background: var(--bg); color: var(--text); font: 400 16.5px/1.7 "Be Vietnam Pro", sans-serif; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    h1, h2, h3, .name { font-family: "Bricolage Grotesque", sans-serif; line-height: 1.2; }
+    h1 { font-size: clamp(3rem, 7.5vw, 5.8rem); line-height: 1; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 24px; }
+    h3 { font-size: 1.2rem; margin-bottom: 6px; }
+    .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
+    .meta { color: var(--muted); }
+
+    /* Thanh menu */
+    .bar { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
+    .bar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 28px; padding-top: 16px; padding-bottom: 16px; }
+    .bar nav { display: flex; gap: 26px; overflow-x: auto; }
+    .bar a { position: relative; padding: 4px 0; color: inherit; text-decoration: none; white-space: nowrap; }
+    .bar nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
+    .bar nav a:hover::after, .bar nav a.on::after { transform: scaleX(1); }
+    .name { font-size: 1.25rem; font-weight: 700; }
+
+    /* Bố cục 2 cột */
+    .layout { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 48px; padding-top: 32px; padding-bottom: 32px; }
+    .frame { position: sticky; top: 100px; aspect-ratio: 3 / 4; max-height: calc(100vh - 132px); overflow: hidden; border-radius: 20px; }
+    .frame img { transform: scale(1.12) translateY(calc((0.5 - var(--p, 0)) * 6%)); }
+
+    /* Giới thiệu */
+    .intro { padding: 40px 0 64px; }
+    .mask { display: inline-block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.2em; vertical-align: top; }
+    .mask span { display: inline-block; }
+    .role { margin: 20px 0 16px; font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+    .intro .meta { max-width: 64ch; margin-bottom: 28px; }
+    .btn { display: inline-block; margin: 0 8px 8px 0; padding: 12px 24px; border: 1px solid var(--accent); border-radius: 10px; text-decoration: none; font-weight: 500; transition: background 0.25s, color 0.25s; }
+    .btn.main, .btn:hover { background: var(--accent); color: #ffffff; }
+    .btn.main:hover { background: var(--text); }
+
+    /* Các khối nội dung */
+    .card { margin-bottom: 28px; padding: clamp(24px, 4vw, 44px); background: var(--card); border-radius: 20px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
+    .project { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; padding: 24px 0; border-top: 1px solid var(--line); }
+    .project.noimg { grid-template-columns: 1fr; }
+    .project.noimg .thumb { display: none; }
+    .thumb { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: var(--bg); }
+    .thumb img { transition: transform 0.7s var(--ease); }
+    .project:hover .thumb img { transform: scale(1.07); }
+    .project h3 { transition: color 0.25s; }
+    .project:hover h3 { color: var(--accent); }
+
+    /* Đường thời gian */
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before, .timeline::after { content: ""; position: absolute; left: 5px; top: 8px; bottom: 0; width: 2px; background: var(--line); }
+    .timeline::after { background: var(--accent); transform: scaleY(var(--fill, 1)); transform-origin: top; }
+    .item { position: relative; padding-bottom: 36px; }
+    .item:last-child { padding-bottom: 0; }
+    .item::before { content: ""; position: absolute; z-index: 1; left: -32px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .item ul { margin-top: 12px; padding-left: 20px; }
+    .item li { margin-bottom: 8px; }
+
+    /* Liên hệ */
+    .contact { background: var(--accent); color: #ffffff; }
+    .contact a { color: #ffffff; }
+    .contact p { font-size: 1.1rem; overflow-wrap: anywhere; }
+    footer { padding-top: 8px; padding-bottom: 32px; color: var(--muted); font-size: 0.9rem; }
+
+    /* Chuyển động */
+    .js .card, .js .project, .js .item, .js .cols > div { opacity: 0; transform: translateY(36px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+    .js .cols > div:nth-child(even) { transition-delay: 0.12s; }
+    .js .show.show { opacity: 1; transform: none; }
+    .js .mask span { animation: rise 0.9s var(--ease) both; }
+    .js .mask:nth-child(2) span { animation-delay: 0.12s; }
+    .js .role, .js .intro .meta, .js .actions { animation: fade 0.9s var(--ease) 0.35s both; }
+    .js .frame { animation: open 1.1s var(--ease) 0.1s both; }
+    @keyframes rise { from { transform: translateY(110%); } }
+    @keyframes fade { from { opacity: 0; transform: translateY(20px); } }
+    @keyframes open { from { clip-path: inset(100% 0 0 0 round 20px); } to { clip-path: inset(0 0 0 0 round 20px); } }
+
+    /* Điện thoại */
+    @media (max-width: 820px) {
+      html { scroll-padding-top: 120px; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .photo { order: -1; }
+      .frame { position: relative; top: 0; aspect-ratio: 4 / 5; max-height: 70vh; }
+      .cols, .project { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .frame img { transform: none; }
+    }
+  </style>
+
+  <script>
+    const root = document.documentElement;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calm) root.classList.add("js");
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Ẩn khung ảnh dự án nếu chưa có ảnh
+      document.querySelectorAll(".project img").forEach((img) => {
+        const hide = () => img.closest(".project").classList.add("noimg");
+        if (img.complete && img.naturalWidth === 0) hide();
+        img.addEventListener("error", hide);
+      });
+
+      // Hiện từng khối khi cuộn tới
+      if (!calm) {
+        const watcher = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("show");
+            watcher.unobserve(entry.target);
+          });
+        }, { rootMargin: "0px 0px -10% 0px" });
+
+        document
+          .querySelectorAll(".card, .project, .item, .cols > div")
+          .forEach((el) => watcher.observe(el));
+      }
+
+      // Menu, ảnh và đường thời gian chạy theo tay cuộn
+      const links = [...document.querySelectorAll(".bar nav a")];
+      const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
+      const frame = document.querySelector(".frame");
+      const timeline = document.querySelector(".timeline");
+
+      function update() {
+        const vh = window.innerHeight;
+        const max = root.scrollHeight - vh;
+        frame.style.setProperty("--p", max > 0 ? window.scrollY / max : 0);
+
+        const box = timeline.getBoundingClientRect();
+        const fill = (vh * 0.7 - box.top) / box.height;
+        timeline.style.setProperty("--fill", Math.min(1, Math.max(0, fill)));
+
+        let current = -1;
+        sections.forEach((s, i) => {
+          if (s.getBoundingClientRect().top < vh * 0.4) current = i;
+        });
+        if (max > 0 && window.scrollY >= max - 4) current = sections.length - 1;
+        links.forEach((a, i) => a.classList.toggle("on", i === current));
+      }
+
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    });
+  </script>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="name" href="index.html">Nhi Nguyen</a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <main>
+      <section class="intro" id="about">
+        <h1><span class="mask"><span>Nhi</span></span> <span class="mask"><span>Nguyen</span></span></h1>
+        <p class="role">UA Executive</p>
+        <p class="meta">Mobile Growth Marketer with 2+ years of experience in app growth, specializing in user acquisition and built on a strong ASO foundation. Combine keyword research, store listing optimization, and creative testing with paid campaign management on Meta, Google Ads, TikTok to drive installs efficiently across both organic and paid channels. Leverage organic growth to reduce dependence on paid budgets, with a working understanding of ROAS, LTV, and IAA/IAP business models.</p>
+        <div class="actions">
+          <a class="btn main" href="#projects">View projects</a>
+        </div>
+      </section>
+
+      <section class="card" id="projects">
+        <h2>Projects</h2>
+        <article class="project">
+          <div class="thumb"><img src="images/du-an-1.jpg" alt="Store listing A/B testing"></div>
+          <div>
+            <h3>Store listing A/B testing</h3>
+            <p class="meta">Enhanced Store listing CVR through creative A/B testing, improving CVR for both paid and organic traffic. Full case studies in [Portfolio].</p>
+          </div>
+        </article>
+        <article class="project">
+          <div class="thumb"><img src="images/du-an-2.jpg" alt="Keyword and metadata optimization"></div>
+          <div>
+            <h3>Keyword and metadata optimization</h3>
+            <p class="meta">Increased top 1 keyword rankings within 2 months through strategic keyword and metadata optimization.</p>
+          </div>
+        </article>
+        <article class="project">
+          <div class="thumb"><img src="images/du-an-3.jpg" alt="Internal tools"></div>
+          <div>
+            <h3>Internal tools</h3>
+            <p class="meta">Partnered with the Data team to build internal tools, including an Android Vitals dashboard for monitoring app stability and an auto-reply tool for user reviews.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="card" id="experience">
+        <h2>Work Experience</h2>
+        <div class="timeline">
+          <div class="item">
+            <h3>ASO Executive cum UA</h3>
+            <p>XTECH AI Technology Joint Stock Company</p>
+            <p class="meta">07/2024 - now</p>
+            <ul>
+              <li>Monitored and optimized campaigns with the Ad Monetization (MO) team, focusing on ROAS, CPI, LTV, eCPM and gross profit using Adjust and AppsFlyer data.</li>
+              <li>Ran A/B tests on ad creatives and store listings, using key metrics including IPM, CTR, and CVR to optimize UA efficiency and user experience.</li>
+              <li>Researched market and creative trends using App Growing and Sensor Tower to inform creative direction and campaign targeting.</li>
+              <li>Partnered with the AI and Data teams to build internal automation tools for monitoring campaign performance.</li>
+              <li>Delivered weekly, monthly and quarterly performance reports to support budget and optimization decisions.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <h3>Freelance Content Writer</h3>
+            <p>INNO Vietnam Co., Ltd</p>
+            <p class="meta">05/2024 - 08/2024</p>
+            <ul>
+              <li>Wrote SEO articles and product copy on technology topics for clients.</li>
+              <li>Researched keywords and search intent using Google Keyword Planner, Ahrefs to plan topics and outlines.</li>
+              <li>Optimized on-page elements (title tags, meta descriptions, headings, internal links) and published articles on WordPress.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <h3>Junior Marketing Executive</h3>
+            <p>Test Mentor Co., Ltd</p>
+            <p class="meta">08/2023 - 08/2024</p>
+            <ul>
+              <li>Developed content strategies for Social Media (Facebook &amp; LinkedIn).</li>
+              <li>Planned and executed Event/Webinar to reach potential customers &amp; build communities.</li>
+              <li>Implemented on-page SEO strategy.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="skills">
+        <h2>Skills</h2>
+        <div class="cols">
+          <div>
+            <h3>App Store Optimization</h3>
+            <p class="meta">Keyword research &amp; indexing, store listing optimization, multilingual store localization, Android Vitals monitoring, ASO performance tracking &amp; reporting (Google Play Console, AppTweak, Sensor Tower)</p>
+          </div>
+          <div>
+            <h3>User Acquisition</h3>
+            <p class="meta">UA metrics analysis (CPI, IPM, CTR, CVR, ROAS, LTV), creative A/B testing &amp; analysis, data-driven campaign optimization, IAA/IAP business models, Meta Ads, Google Ads</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="education">
+        <h2>Education, Certifications and Languages</h2>
+        <div class="cols">
+          <div>
+            <h3>Bachelor of Economics</h3>
+            <p class="meta">University of Technology and Education, HCM</p>
+            <p class="meta">TOEIC 720</p>
+            <p class="meta">Graduated with Very Good (2024)</p>
+          </div>
+          <div>
+            <h3>Languages</h3>
+            <p class="meta">English (Business-level fluency)</p>
+            <p class="meta">Vietnamese (Native)</p>
+          </div>
+          <div>
+            <h3>Certificate TOEIC (2023)</h3>
+            <p class="meta">Institution: Educational organization IIG</p>
+          </div>
+          <div>
+            <h3>Mobile App Marketing &amp; App Store Optimization ASO</h3>
+            <p class="meta">Institution: Udemy</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card contact" id="contact">
+        <h2>Contact</h2>
+        <p>Ho Chi Minh City, Vietnam</p>
+        <p><a href="mailto:khanhnhi11a421@gmail.com">khanhnhi11a421@gmail.com</a></p>
+        <p><a href="https://www.linkedin.com/in/nhi-nguy%E1%BB%85n2002/">LinkedIn</a></p>
+      </section>
+    </main>
+
+    <aside class="photo">
+      <div class="frame"><img src="images/avatar.jpg" alt="Portrait of Nhi Nguyen"></div>
+    </aside>
+  </div>
+
+  <footer class="wrap">© 2026 Nhi Nguyen</footer>
+</body>
+</html>

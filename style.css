@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhi Nguyen | Portfolio</title>
+  <meta name="description" content="Portfolio of Nhi Nguyen, Mobile Growth Marketer">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="name" href="index.html">Nhi Nguyen</a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <main>
+      <section class="intro" id="about">
+        <h1><span class="mask"><span>Nhi</span></span> <span class="mask"><span>Nguyen</span></span></h1>
+        <p class="role">UA Executive</p>
+        <p class="meta">Mobile Growth Marketer with 2+ years of experience in app growth, specializing in user acquisition and built on a strong ASO foundation. Combine keyword research, store listing optimization, and creative testing with paid campaign management on Meta, Google Ads, TikTok to drive installs efficiently across both organic and paid channels. Leverage organic growth to reduce dependence on paid budgets, with a working understanding of ROAS, LTV, and IAA/IAP business models.</p>
+        <div class="actions">
+          <a class="btn main" href="#projects">View projects</a>
+          <a class="btn" href="cv.pdf">View CV</a>
+        </div>
+      </section>
+
+      <section class="card" id="projects">
+        <h2>Projects</h2>
+        <article class="project">
+          <div class="thumb"><img src="images/du-an-1.jpg" alt="Store listing A/B testing"></div>
+          <div>
+            <h3>Store listing A/B testing</h3>
+            <p class="meta">Enhanced Store listing CVR through creative A/B testing, improving CVR for both paid and organic traffic. Full case studies in [Portfolio].</p>
+          </div>
+        </article>
+        <article class="project">
+          <div class="thumb"><img src="images/du-an-2.jpg" alt="Keyword and metadata optimization"></div>
+          <div>
+            <h3>Keyword and metadata optimization</h3>
+            <p class="meta">Increased top 1 keyword rankings within 2 months through strategic keyword and metadata optimization.</p>
+          </div>
+        </article>
+        <article class="project">
+          <div class="thumb"><img src="images/du-an-3.jpg" alt="Internal tools"></div>
+          <div>
+            <h3>Internal tools</h3>
+            <p class="meta">Partnered with the Data team to build internal tools, including an Android Vitals dashboard for monitoring app stability and an auto-reply tool for user reviews.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="card" id="experience">
+        <h2>Work Experience</h2>
+        <div class="timeline">
+          <div class="item">
+            <h3>ASO Executive cum UA</h3>
+            <p>XTECH AI Technology Joint Stock Company</p>
+            <p class="meta">07/2024 - now</p>
+            <ul>
+              <li>Monitored and optimized campaigns with the Ad Monetization (MO) team, focusing on ROAS, CPI, LTV, eCPM and gross profit using Adjust and AppsFlyer data.</li>
+              <li>Ran A/B tests on ad creatives and store listings, using key metrics including IPM, CTR, and CVR to optimize UA efficiency and user experience.</li>
+              <li>Researched market and creative trends using App Growing and Sensor Tower to inform creative direction and campaign targeting.</li>
+              <li>Partnered with the AI and Data teams to build internal automation tools for monitoring campaign performance.</li>
+              <li>Delivered weekly, monthly and quarterly performance reports to support budget and optimization decisions.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <h3>Freelance Content Writer</h3>
+            <p>INNO Vietnam Co., Ltd</p>
+            <p class="meta">05/2024 - 08/2024</p>
+            <ul>
+              <li>Wrote SEO articles and product copy on technology topics for clients.</li>
+              <li>Researched keywords and search intent using Google Keyword Planner, Ahrefs to plan topics and outlines.</li>
+              <li>Optimized on-page elements (title tags, meta descriptions, headings, internal links) and published articles on WordPress.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <h3>Junior Marketing Executive</h3>
+            <p>Test Mentor Co., Ltd</p>
+            <p class="meta">08/2023 - 08/2024</p>
+            <ul>
+              <li>Developed content strategies for Social Media (Facebook &amp; LinkedIn).</li>
+              <li>Planned and executed Event/Webinar to reach potential customers &amp; build communities.</li>
+              <li>Implemented on-page SEO strategy.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="skills">
+        <h2>Skills</h2>
+        <div class="cols">
+          <div>
+            <h3>App Store Optimization</h3>
+            <p class="meta">Keyword research &amp; indexing, store listing optimization, multilingual store localization, Android Vitals monitoring, ASO performance tracking &amp; reporting (Google Play Console, AppTweak, Sensor Tower)</p>
+          </div>
+          <div>
+            <h3>User Acquisition</h3>
+            <p class="meta">UA metrics analysis (CPI, IPM, CTR, CVR, ROAS, LTV), creative A/B testing &amp; analysis, data-driven campaign optimization, IAA/IAP business models, Meta Ads, Google Ads</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="education">
+        <h2>Education, Certifications and Languages</h2>
+        <div class="cols">
+          <div>
+            <h3>Bachelor of Economics</h3>
+            <p class="meta">University of Technology and Education, HCM</p>
+            <p class="meta">TOEIC 720</p>
+            <p class="meta">Graduated with Very Good (2024)</p>
+          </div>
+          <div>
+            <h3>Languages</h3>
+            <p class="meta">English (Business-level fluency)</p>
+            <p class="meta">Vietnamese (Native)</p>
+          </div>
+          <div>
+            <h3>Certificate TOEIC (2023)</h3>
+            <p class="meta">Institution: Educational organization IIG</p>
+          </div>
+          <div>
+            <h3>Mobile App Marketing &amp; App Store Optimization ASO</h3>
+            <p class="meta">Institution: Udemy</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card contact" id="contact">
+        <h2>Contact</h2>
+        <p>Ho Chi Minh City, Vietnam</p>
+        <p><a href="mailto:khanhnhi11a421@gmail.com">khanhnhi11a421@gmail.com</a></p>
+        <p><a href="https://www.linkedin.com/in/nhi-nguy%E1%BB%85n2002/">LinkedIn</a></p>
+      </section>
+    </main>
+
+    <aside class="photo">
+      <div class="frame"><img src="images/avatar.jpg" alt="Portrait of Nhi Nguyen"></div>
+    </aside>
+  </div>
+
+  <footer class="wrap">© 2026 Nhi Nguyen</footer>
+</body>
+</html>
